@@ -103,7 +103,9 @@
         <ul class="entries">
           <li>
             <div class="entry-head"><h3>QUICSCOPE</h3><span class="meta">QUIC observability</span></div>
-            <p>Distinguishes congestion limits, flow-control limits, and application limits across QUIC implementations. It uses eBPF uprobes at verified endpoint hooks to collect signals that encrypted packet captures can’t expose directly.</p>
+            <p>I built QUICSCOPE to answer a question that comes up when a QUIC transfer slows down: is it limited by congestion control, flow control, or the application itself? The project uses eBPF probes to collect signals directly from QUIC endpoints.</p>
+            <p>To compare what different implementations expose, I ran the same 1 MiB HTTP/3 transfer with quic-go, picoquic, and ngtcp2 and compared their native qlog traces.</p>
+            <p><a href="https://github.com/DoniaGhazy1/QUICScope">Code and experiments</a></p>
           </li>
           <li>
             <div class="entry-head"><h3>Stub-Accelerated Termination (SATerm)</h3><span class="meta">Linux kernel · eBPF</span></div>
