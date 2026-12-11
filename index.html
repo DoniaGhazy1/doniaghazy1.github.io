@@ -1,137 +1,134 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Donia Ghazy</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f4f4;
-            color: #333;
-        }
-        header {
-            background-color: #333;
-            color: white;
-            text-align: center;
-            padding: 2rem 0;
-        }
-        header img {
-            border-radius: 50%;
-            width: 150px;
-            height: 150px;
-            object-fit: cover;
-            margin-bottom: 1rem;
-        }
-        main {
-            max-width: 800px;
-            margin: 2rem auto;
-            padding: 1rem;
-            background: white;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            border-radius: 8px;
-        }
-        h1, h2 {
-            margin: 1rem 0;
-            color: #444;
-        }
-        h3 {
-            color: #666;
-            margin-top: 1.5rem;
-        }
-        p, li {
-            margin: 0.5rem 0;
-        }
-        ul {
-            padding-left: 20px;
-        }
-        a {
-            color: #0066cc;
-            text-decoration: none;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-        footer {
-            text-align: center;
-            margin-top: 20px;
-            padding: 1rem;
-            background-color: #ddd;
-        }
-        .section {
-            margin-bottom: 2rem;
-        }
-        .contact {
-            display: flex;
-            justify-content: space-around;
-            margin: 1rem 0;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Donia Ghazy’s work in systems research, networking, and infrastructure engineering.">
+  <title>Donia Ghazy | Systems Research &amp; Infrastructure</title>
+  <style>
+    :root { color-scheme: light; --paper: #f8f7f3; --ink: #212925; --muted: #4b5750; --accent: #235944; --line: #d5dad2; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .skip { position: absolute; top: 1rem; left: 1rem; transform: translateY(-200%); background: var(--paper); padding: .5rem; }
+    .skip:focus { transform: none; }
+    .layout { max-width: 68rem; margin: auto; padding: clamp(2rem, 7vw, 6rem) clamp(1.25rem, 5vw, 3rem); display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+    .profile { position: sticky; top: 2rem; }
+    .portrait { display: block; width: 9rem; height: 9rem; object-fit: cover; object-position: center; border-radius: 1.5rem; }
+    h1, h2 { font-family: Georgia, serif; font-weight: 400; line-height: 1.15; }
+    h1 { margin: 1.2rem 0 .45rem; font-size: clamp(2.25rem, 4vw, 3rem); }
+    h2 { margin: 0 0 1rem; font-size: clamp(1.8rem, 3vw, 2.35rem); }
+    h3 { font-size: 1.05rem; line-height: 1.4; margin: 0; }
+    p { margin: .45rem 0 0; }
+    .role, .meta, footer { color: var(--muted); }
+    .links, nav ul { display: flex; flex-wrap: wrap; gap: .35rem .9rem; }
+    .links { margin-top: .9rem; }
+    nav ul { list-style: none; margin: 1.35rem 0 0; padding: 1rem 0 0; border-top: 1px solid var(--line); }
+    nav a { font-size: .92rem; }
+    section { padding: 1.6rem 0; border-top: 1px solid var(--line); scroll-margin-top: 1.5rem; }
+    section:first-child { border: 0; padding-top: 0; }
+    .lead { font-size: 1.12rem; }
+    .entries { list-style: none; padding: 0; margin: 0; }
+    .entries li + li { margin-top: 1.25rem; }
+    .entry-head { display: flex; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; flex-wrap: wrap; }
+    .meta, footer { font-size: .875rem; }
+    details { margin-top: 1.2rem; }
+    summary { cursor: pointer; color: var(--accent); }
+    details ul { padding-left: 1.2rem; }
+    footer { border-top: 1px solid var(--line); padding-top: 1.1rem; }
+    @media (max-width: 720px) {
+      .layout { grid-template-columns: 1fr; gap: 2.5rem; }
+      .profile { position: static; }
+      .portrait { width: 7rem; height: 7rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
 </head>
 <body>
-<header>
-    <img src="donia.png" alt="Donia Ghazy's Photo">
-    <h1>Donia Ghazy</h1>
-    <div class="contact">
-        <p><a href="mailto:doniaghazy@vt.edu">Email</a></p>
-        <p><a href="https://linkedin.com/in/donia-ghazy/" target="_blank">LinkedIn</a></p>
-    </div>
-</header>
-<main>
-    <section class="section">
-        <h2>About Me</h2>
-        <p>
-            I am a graduate student in Computer Science at <strong>Virginia Tech</strong>. I graduated from the <strong>American University in Cairo</strong> in 2022 with a degree in
-            Computer Engineering. My professional experience includes working as a Backend Software Engineer at
-            <strong>Nokia</strong>, where I developed and maintained 5G network billing software.
-        </p>
-        <p>
-            Currently, I work as a Research Assistant at the <a href="https://rosalab.github.io" target="_blank">ROSA Lab</a>,
-            Virginia Tech, collaborating with Professor <a href="https://people.cs.vt.edu/djwillia/" target="_blank">Dan Williams</a> on projects related to
-            kernel safety extensions and eBPF technology. My interests include operating systems, networking, and improving
-            kernel observability through safe and efficient methods.
-        </p>
-    </section>
-    <section class="section">
-        <h2>Education</h2>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="layout">
+    <header class="profile">
+      <img class="portrait" src="donia.png" width="144" height="144" alt="Donia Ghazy">
+      <h1>Donia Ghazy</h1>
+      <p class="role">Systems research &amp; infrastructure<br>Virginia Tech</p>
+      <div class="links">
+        <a href="mailto:doniaghazy@vt.edu">Email</a>
+        <a href="https://github.com/DoniaGhazy1">GitHub</a>
+        <a href="https://linkedin.com/in/donia-ghazy/">LinkedIn</a>
+      </div>
+      <nav aria-label="On this page">
         <ul>
-            <li><strong>Virginia Tech</strong>, Graduate Student in Computer Science</li>
-            <li><strong>American University in Cairo</strong>, Bachelor of Science in Computer Engineering (June 2022) | GPA: 3.802/4.0</li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#teaching">Teaching</a></li>
         </ul>
-    </section>
-    <section class="section">
-        <h2>Skills</h2>
-        <p>Programming Languages: C, C++, Java, TypeScript, HTML, CSS, Verilog HDL</p>
-        <p>Tools and Technologies: Linux OS, Git, Perforce, Kubernetes (K8s), eBPF, XDP, Jira</p>
-    </section>
-    <section class="section">
-        <h2>Experience</h2>
-        <h3>Graduate Research Assistant | ROSA Lab, Virginia Tech</h3>
-        <p>Collaborate with Professor Dan Williams on safe kernel extensions, focusing on eBPF technology.</p>
-        <h3>Backend Software Engineer | Nokia (Remote)</h3>
-        <p>Debugged and maintained 5G network billing software using Java.</p>
-        <h3>Teaching Assistant | Virginia Tech & AUC</h3>
-        <p>Conducted lab sessions on Java and RISC-V, and provided feedback on student assignments.</p>
-    </section>
-    <section class="section">
-        <h2>Projects</h2>
-        <ul>
-            <li><strong>QUIC Load Balancer:</strong> Leveraged XDP for CID extraction to optimize performance.</li>
-            <li><strong>Context-Aware Bot:</strong> Developed a conversational bot as part of my undergraduate thesis.</li>
-            <li><strong>TeraSort Algorithm:</strong> Built a simplified TeraSort implementation with multithreading.</li>
+      </nav>
+    </header>
+    <main id="main">
+      <section aria-labelledby="about">
+        <h2 id="about">About</h2>
+        <p class="lead">I work on operating systems, networking, and tools that help engineers diagnose what’s happening inside complex systems.</p>
+        <p>My graduate research at Virginia Tech’s <a href="https://rosalab.github.io/">ROSA Lab</a> with <a href="https://people.cs.vt.edu/djwillia/">Dan Williams</a> spans eBPF safety and QUIC observability. I’ve also built tools for incident diagnosis at ByteDance and worked on network monitoring at Nokia Bell Labs.</p>
+      </section>
+      <section id="research" aria-labelledby="research-heading">
+        <h2 id="research-heading">Research</h2>
+        <ul class="entries">
+          <li>
+            <div class="entry-head"><h3>QUICSCOPE</h3><span class="meta">QUIC observability</span></div>
+            <p>Distinguishes congestion limits, flow-control limits, and application limits across QUIC implementations. It uses eBPF uprobes at verified endpoint hooks to collect signals that encrypted packet captures can’t expose directly.</p>
+          </li>
+          <li>
+            <div class="entry-head"><h3>Stub-Accelerated Termination (SATerm)</h3><span class="meta">Linux kernel · eBPF</span></div>
+            <p>Investigates how to safely stop a long-running eBPF program while it is executing. The project addresses the gap between proving eventual termination and bounding how long a program occupies the CPU.</p>
+          </li>
         </ul>
-    </section>
-    <section class="section">
-        <h2>Interests</h2>
-        <p>Hiking, running (completed a half marathon), jazz music, and attending opera concerts.</p>
-    </section>
-</main>
-<footer>
-    <p>&copy; 2024 Donia Ghazy</p>
-</footer>
+        <details>
+          <summary>Earlier projects</summary>
+          <ul>
+            <li><strong>QUIC Load Balancer.</strong> Used XDP to extract connection IDs for routing.</li>
+            <li><strong>Context-Aware Bot.</strong> Built a conversational bot for my undergraduate thesis.</li>
+            <li><strong>TeraSort.</strong> Implemented a multithreaded version of the sorting benchmark.</li>
+          </ul>
+        </details>
+      </section>
+      <section id="experience" aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Experience</h2>
+        <ul class="entries">
+          <li>
+            <div class="entry-head"><h3>ByteDance · Traffic Platform Intern</h3><span class="meta">Summer 2026</span></div>
+            <p>Built an on-call copilot that helps traffic engineers investigate production incidents with internal diagnostic tools.</p>
+          </li>
+          <li>
+            <div class="entry-head"><h3>Nokia Bell Labs · Systems Research Intern</h3><span class="meta">Summer 2025</span></div>
+            <p>Worked on distributed service-level agreement monitoring for multi-access networks.</p>
+          </li>
+          <li>
+            <div class="entry-head"><h3>Nokia · Backend Software Engineer</h3><span class="meta">2022–2024</span></div>
+            <p>Developed and maintained Java services for 4G/5G network billing and worked on data transformation pipelines.</p>
+          </li>
+        </ul>
+      </section>
+      <section id="education" aria-labelledby="education-heading">
+        <h2 id="education-heading">Education</h2>
+        <ul class="entries">
+          <li><h3>Virginia Tech</h3><p>Graduate studies in Computer Science</p></li>
+          <li><h3>The American University in Cairo</h3><p>B.S. in Computer Engineering, 2022</p></li>
+        </ul>
+      </section>
+      <section id="teaching" aria-labelledby="teaching-heading">
+        <h2 id="teaching-heading">Teaching</h2>
+        <p>I’ve supported <strong>CS 3214 Operating Systems</strong> at Virginia Tech through labs, office hours, and grading. I’ve also helped teach Java and RISC-V in undergraduate labs.</p>
+      </section>
+      <section aria-labelledby="interests">
+        <h2 id="interests">Outside work</h2>
+        <p>I enjoy hiking, running, jazz, and going to the opera.</p>
+      </section>
+      <footer>© 2026 Donia Ghazy</footer>
+    </main>
+  </div>
 </body>
 </html>
-
