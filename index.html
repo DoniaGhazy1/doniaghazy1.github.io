@@ -21,7 +21,7 @@
     h1, h2 { font-family: Georgia, serif; font-weight: 400; line-height: 1.15; }
     h1 { margin: 1.2rem 0 .45rem; font-size: clamp(2.25rem, 4vw, 3rem); }
     h2 { margin: 0 0 1rem; font-size: clamp(1.8rem, 3vw, 2.35rem); }
-    h3 { font-size: 1.05rem; line-height: 1.4; margin: 0; }
+    h3, h4 { font-size: 1.05rem; line-height: 1.4; margin: 0; }
     p { margin: .45rem 0 0; }
     .role, .meta, footer { color: var(--muted); }
     .links, nav ul { display: flex; flex-wrap: wrap; gap: .35rem .9rem; }
@@ -30,6 +30,11 @@
     nav a { font-size: .92rem; }
     section { padding: 1.6rem 0; border-top: 1px solid var(--line); scroll-margin-top: 1.5rem; }
     section:first-child { border: 0; padding-top: 0; }
+    .background-group { scroll-margin-top: 1.5rem; }
+    .background-group + .background-group { margin-top: 1.5rem; }
+    .background-group > h3 { margin-bottom: .75rem; }
+    .news { margin: 0; padding-left: 1.2rem; }
+    .news li + li { margin-top: .45rem; }
     .lead { font-size: 1.12rem; }
     .entries { list-style: none; padding: 0; margin: 0; }
     .entries li + li { margin-top: 1.25rem; }
@@ -61,18 +66,27 @@
       </div>
       <nav aria-label="On this page">
         <ul>
+          <li><a href="#about">About Me</a></li>
+          <li><a href="#news">News</a></li>
           <li><a href="#research">Research</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#education">Education</a></li>
+          <li><a href="#background">Background</a></li>
           <li><a href="#teaching">Teaching</a></li>
+          <li><a href="#interests">Misc.</a></li>
         </ul>
       </nav>
     </header>
     <main id="main">
       <section aria-labelledby="about">
-        <h2 id="about">About</h2>
+        <h2 id="about">About Me</h2>
         <p class="lead">I work on operating systems, networking, and tools that help engineers diagnose what’s happening inside complex systems.</p>
         <p>My graduate research at Virginia Tech’s <a href="https://rosalab.github.io/">ROSA Lab</a> with <a href="https://people.cs.vt.edu/djwillia/">Dan Williams</a> spans eBPF safety and QUIC observability. I’ve also built tools for incident diagnosis at ByteDance and worked on network monitoring at Nokia Bell Labs.</p>
+      </section>
+      <section id="news" aria-labelledby="news-heading">
+        <h2 id="news-heading">News</h2>
+        <ul class="news">
+          <li><strong>Summer 2026.</strong> Built an on-call copilot for the Traffic Platform team at ByteDance.</li>
+          <li><strong>Summer 2025.</strong> Interned at Nokia Bell Labs, working on distributed service-level monitoring for multi-access networks.</li>
+        </ul>
       </section>
       <section id="research" aria-labelledby="research-heading">
         <h2 id="research-heading">Research</h2>
@@ -95,36 +109,39 @@
           </ul>
         </details>
       </section>
-      <section id="experience" aria-labelledby="experience-heading">
-        <h2 id="experience-heading">Experience</h2>
-        <ul class="entries">
-          <li>
-            <div class="entry-head"><h3>ByteDance · Traffic Platform Intern</h3><span class="meta">Summer 2026</span></div>
-            <p>Built an on-call copilot that helps traffic engineers investigate production incidents with internal diagnostic tools.</p>
-          </li>
-          <li>
-            <div class="entry-head"><h3>Nokia Bell Labs · Systems Research Intern</h3><span class="meta">Summer 2025</span></div>
-            <p>Worked on distributed service-level agreement monitoring for multi-access networks.</p>
-          </li>
-          <li>
-            <div class="entry-head"><h3>Nokia · Backend Software Engineer</h3><span class="meta">2022–2024</span></div>
-            <p>Developed and maintained Java services for 4G/5G network billing and worked on data transformation pipelines.</p>
-          </li>
-        </ul>
-      </section>
-      <section id="education" aria-labelledby="education-heading">
-        <h2 id="education-heading">Education</h2>
-        <ul class="entries">
-          <li><h3>Virginia Tech</h3><p>Graduate studies in Computer Science</p></li>
-          <li><h3>The American University in Cairo</h3><p>B.S. in Computer Engineering, 2022</p></li>
-        </ul>
+      <section id="background" aria-labelledby="background-heading">
+        <h2 id="background-heading">Background</h2>
+        <div class="background-group" id="experience">
+          <h3>Experience</h3>
+          <ul class="entries">
+            <li>
+              <div class="entry-head"><h4>ByteDance · Traffic Platform Intern</h4><span class="meta">Summer 2026</span></div>
+              <p>Built an on-call copilot that helps traffic engineers investigate production incidents with internal diagnostic tools.</p>
+            </li>
+            <li>
+              <div class="entry-head"><h4>Nokia Bell Labs · Systems Research Intern</h4><span class="meta">Summer 2025</span></div>
+              <p>Worked on distributed service-level agreement monitoring for multi-access networks.</p>
+            </li>
+            <li>
+              <div class="entry-head"><h4>Nokia · Backend Software Engineer</h4><span class="meta">2022–2024</span></div>
+              <p>Developed and maintained Java services for 4G/5G network billing and worked on data transformation pipelines.</p>
+            </li>
+          </ul>
+        </div>
+        <div class="background-group" id="education">
+          <h3>Education</h3>
+          <ul class="entries">
+            <li><h4>Virginia Tech</h4><p>Graduate studies in Computer Science</p></li>
+            <li><h4>The American University in Cairo</h4><p>B.S. in Computer Engineering, 2022</p></li>
+          </ul>
+        </div>
       </section>
       <section id="teaching" aria-labelledby="teaching-heading">
         <h2 id="teaching-heading">Teaching</h2>
         <p>I’ve supported <strong>CS 3214 Operating Systems</strong> at Virginia Tech through labs, office hours, and grading. I’ve also helped teach Java and RISC-V in undergraduate labs.</p>
       </section>
       <section aria-labelledby="interests">
-        <h2 id="interests">Outside work</h2>
+        <h2 id="interests">Misc.</h2>
         <p>I enjoy hiking, running, jazz, and going to the opera.</p>
       </section>
       <footer>© 2026 Donia Ghazy</footer>
